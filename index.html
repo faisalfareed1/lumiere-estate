@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LUMIÈRE — Exclusive Luxury Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A96E;--gold-l:#E8D5B0;--gold-d:#8B7355;
+  --black:#000;--off:#0A0A0A;--card:#111;--border:#1E1E1E;
+  --t1:#F5F5F5;--t2:#9A9A9A;--t3:#555;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--t1);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:var(--off)}::-webkit-scrollbar-thumb{background:var(--gold-d)}
+
+/* CURSOR */
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s}
+#cur{width:8px;height:8px;background:var(--gold)}
+#cur2{width:32px;height:32px;border:1px solid rgba(201,169,110,.35);transition:width .2s,height .2s,border-color .2s,transform .3s}
+body.hovering #cur{transform:translate(-50%,-50%) scale(2.5)}
+body.hovering #cur2{width:50px;height:50px;border-color:rgba(201,169,110,.7)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:70px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+nav.s{background:rgba(0,0,0,.88);border-color:rgba(201,169,110,.12);backdrop-filter:blur(24px)}
+.logo{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.14em;color:var(--t1);text-decoration:none;cursor:pointer}
+.logo b{color:var(--gold);font-weight:400}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--t2);text-decoration:none;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 22px;border:1px solid var(--gold-d);color:var(--gold);background:none;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:22px;height:1px;background:var(--t1);transition:all .3s}
+
+/* HERO */
+#hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.h-bg{position:absolute;inset:0;background:#080808}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 70% at 40% 50%,black,transparent)}
+.h-img{position:absolute;right:0;top:0;bottom:0;width:55%;overflow:hidden}
+.h-img img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.08);animation:zoomOut 12s ease forwards}
+@keyframes zoomOut{to{transform:scale(1)}}
+.h-img::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--black) 0%,rgba(0,0,0,.15) 55%,transparent 100%)}
+.h-img::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 40%)}
+.h-content{position:relative;z-index:2;padding:0 60px;max-width:640px}
+.h-eyebrow{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .8s .3s forwards}
+.h-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--gold)}
+.h-title{font-family:var(--serif);font-size:clamp(54px,6.5vw,96px);font-weight:300;line-height:.98;letter-spacing:-.01em;margin-bottom:30px;opacity:0;animation:fadeUp .9s .5s forwards}
+.h-title i{font-style:italic;color:var(--gold)}
+.h-sub{font-size:13px;font-weight:300;color:var(--t2);line-height:1.85;margin-bottom:44px;max-width:400px;opacity:0;animation:fadeUp .8s .7s forwards}
+.h-btns{display:flex;gap:14px;margin-bottom:56px;opacity:0;animation:fadeUp .8s .9s forwards}
+.btn-p{background:var(--gold);color:var(--black);border:none;padding:15px 38px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all .2s}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn-g{background:none;color:var(--t2);border:1px solid var(--border);padding:14px 30px;font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-g:hover{border-color:var(--gold-d);color:var(--gold)}
+.h-stats{display:flex;gap:44px;padding-top:36px;border-top:1px solid var(--border);opacity:0;animation:fadeUp .8s 1.1s forwards}
+.stat-n{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1}
+.stat-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-top:5px}
+.h-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{0%,100%{opacity:.35;transform:translateX(-50%) translateY(0)}50%{opacity:.7;transform:translateX(-50%) translateY(5px)}}
+.scroll-l{width:1px;height:44px;background:linear-gradient(var(--gold),transparent)}
+.scroll-t{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.mq{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;overflow:hidden;background:var(--off)}
+.mq-track{display:flex;width:max-content;animation:mq 35s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{display:flex;align-items:center;gap:20px;padding:0 28px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+.mq-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* SECTIONS */
+.sec{padding:110px 60px;max-width:1400px;margin:0 auto}
+.sec-full{max-width:none;padding-left:0;padding-right:0}
+.lbl{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.lbl::before{content:'';display:block;width:26px;height:1px;background:var(--gold)}
+.stitle{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:300;line-height:1.08;margin-bottom:16px}
+.stitle i{font-style:italic;color:var(--gold)}
+.ssub{font-size:13px;color:var(--t2);max-width:460px;line-height:1.85;font-weight:300}
+
+/* SEARCH */
+.srch-wrap{padding:0 60px 72px;max-width:1400px;margin:0 auto}
+.srch{background:var(--card);border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto}
+.srch-sep{width:1px;background:var(--border)}
+.sf{padding:20px 24px;cursor:pointer;transition:background .2s;position:relative}
+.sf:hover{background:#161616}
+.sf-l{font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:7px}
+.sf select,.sf input{background:none;border:none;outline:none;color:var(--t1);font-family:var(--sans);font-size:13px;font-weight:300;width:100%;cursor:pointer;-webkit-appearance:none}
+.sf select option{background:#111;color:#f5f5f5}
+.sf input::placeholder{color:var(--t3)}
+.srch-btn{background:var(--gold);border:none;padding:0 44px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--black);cursor:pointer;font-weight:500;transition:background .2s;white-space:nowrap}
+.srch-btn:hover{background:var(--gold-l)}
+
+/* FEATURED */
+.feat-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:1px;background:var(--border)}
+.feat-main{position:relative;overflow:hidden;min-height:580px;cursor:pointer;background:var(--card)}
+.feat-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .5s,transform .7s}
+.feat-main:hover img{opacity:.7;transform:scale(1.03)}
+.feat-main::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.1) 55%,transparent 100%)}
+.feat-content{position:absolute;bottom:0;left:0;right:0;padding:44px;z-index:2}
+.feat-tag{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.feat-tag::before{content:'';width:18px;height:1px;background:var(--gold);display:block}
+.feat-name{font-family:var(--serif);font-size:clamp(26px,3vw,42px);font-weight:300;line-height:1.05;margin-bottom:12px}
+.feat-loc{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--t2);margin-bottom:16px}
+.feat-price{font-family:var(--serif);font-size:28px;font-weight:300}
+.feat-price span{color:var(--gold);font-size:17px;margin-right:2px}
+.feat-sidebar{display:flex;flex-direction:column;gap:1px}
+.feat-sm{position:relative;overflow:hidden;flex:1;min-height:289px;cursor:pointer;background:var(--card)}
+.feat-sm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:opacity .4s,transform .6s}
+.feat-sm:hover img{opacity:.65;transform:scale(1.05)}
+.feat-sm::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,transparent 55%)}
+.feat-sm-content{position:absolute;bottom:0;left:0;right:0;padding:24px 26px;z-index:2}
+.feat-sm-loc{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px}
+.feat-sm-name{font-family:var(--serif);font-size:20px;font-weight:300;margin-bottom:8px}
+.feat-sm-price{font-family:var(--serif);font-size:18px;font-weight:300}
+.feat-sm-price span{color:var(--gold);font-size:12px;margin-right:2px}
+
+/* FILTER TABS */
+.ftabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:32px}
+.ftab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--t3);padding:11px 22px;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--sans);transition:all .2s}
+.ftab:first-child{padding-left:0}
+.ftab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.ftab:hover{color:var(--t2)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chip{padding:7px 18px;border:1px solid var(--border);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);cursor:pointer;background:none;font-family:var(--sans);transition:all .2s}
+.chip:hover{border-color:var(--gold-d);color:var(--t2)}
+.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.07)}
+
+/* PROP GRID */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.pcard{background:var(--card);cursor:pointer;overflow:hidden;position:relative}
+.pimg{height:262px;overflow:hidden;position:relative}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.25,.46,.45,.94)}
+.pcard:hover .pimg img{transform:scale(1.07)}
+.pimg-reveal{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.pcard:hover .pimg-reveal{opacity:1}
+.reveal-btn{border:1px solid rgba(201,169,110,.55);color:var(--gold-l);padding:10px 26px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.5);cursor:pointer;font-family:var(--sans);backdrop-filter:blur(4px)}
+.pbadge{position:absolute;top:16px;left:16px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px}
+.b-exc{background:rgba(0,0,0,.75);color:var(--gold);border:1px solid var(--gold-d)}
+.b-new{background:var(--gold);color:var(--black)}
+.b-sold{background:rgba(20,20,20,.85);color:var(--t3)}
+.pinfo{padding:24px 24px 28px;border-top:1px solid var(--border)}
+.ploc{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px}
+.pname{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.15;margin-bottom:13px}
+.pname i{font-style:italic;color:var(--t3);font-size:15px}
+.pmeta{display:flex;gap:5px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.pmeta-i{font-size:11px;color:var(--t2);font-weight:300}
+.pmeta-d{width:2px;height:2px;background:var(--gold-d);border-radius:50%}
+.pfooter{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.04)}
+.pprice{font-family:var(--serif);font-size:22px;font-weight:400}
+.pprice s{color:var(--gold);font-size:13px;margin-right:2px;font-style:normal}
+.parr{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .2s}
+.pcard:hover .parr{border-color:var(--gold-d);color:var(--gold);transform:rotate(45deg)}
+
+/* SKELETON */
+.skel{background:#1a1a1a;animation:sk 1.8s ease-in-out infinite}
+@keyframes sk{0%,100%{background:#1a1a1a}50%{background:#222}}
+
+/* MAP */
+.map-wrap{display:grid;grid-template-columns:300px 1fr;height:500px}
+.map-side{background:var(--card);border-right:1px solid var(--border);padding:36px 28px;overflow-y:auto}
+.map-title{font-family:var(--serif);font-size:24px;font-weight:300;margin-bottom:6px}
+.map-sub{font-size:11px;color:var(--t3);margin-bottom:28px;letter-spacing:.05em}
+.mloc{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:2px solid transparent;transition:all .2s}
+.mloc:hover,.mloc.on{background:rgba(201,169,110,.055);border-left-color:var(--gold)}
+.mloc-n{font-size:12px;font-weight:400}
+.mloc-c{font-size:10px;color:var(--gold-d)}
+.map-vis{position:relative;overflow:hidden;background:#090909}
+.map-vis img{width:100%;height:100%;object-fit:cover;opacity:.22;filter:grayscale(60%) sepia(20%)}
+.map-vis-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,169,110,.04) 0%,rgba(0,0,0,.5) 100%)}
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .2s}
+.map-pin:hover{transform:scale(1.15)}
+.pin-dot{width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 3px rgba(201,169,110,.2),0 0 0 6px rgba(201,169,110,.08);animation:pp 2s ease-in-out infinite}
+@keyframes pp{0%,100%{box-shadow:0 0 0 3px rgba(201,169,110,.2),0 0 0 6px rgba(201,169,110,.08)}50%{box-shadow:0 0 0 6px rgba(201,169,110,.3),0 0 0 12px rgba(201,169,110,.06)}}
+.pin-lbl{margin-top:7px;background:rgba(0,0,0,.82);border:1px solid var(--border);padding:3px 9px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);white-space:nowrap;backdrop-filter:blur(4px)}
+
+/* DETAIL PAGE */
+#dpage{display:none;position:fixed;inset:0;z-index:300;background:var(--black);overflow-y:auto}
+#dpage.open{display:block}
+.d-nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 60px;height:66px;display:flex;align-items:center;justify-content:space-between}
+.d-back{display:flex;align-items:center;gap:10px;color:var(--t2);cursor:pointer;font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:none;border:none;font-family:var(--sans);transition:color .2s}
+.d-back:hover{color:var(--gold)}
+.d-hero{height:68vh;position:relative;overflow:hidden}
+.d-hero img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.d-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,transparent 55%)}
+.d-hero-info{position:absolute;bottom:56px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:flex-end}
+.d-loc{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.d-name{font-family:var(--serif);font-size:clamp(38px,5vw,72px);font-weight:300;line-height:.98}
+.d-price-block{text-align:right}
+.d-price-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:7px}
+.d-price{font-family:var(--serif);font-size:44px;font-weight:300}
+.d-price-cur{color:var(--gold);font-size:24px;margin-right:4px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;height:480px;gap:3px;background:var(--border)}
+.g-thumb{overflow:hidden;cursor:pointer;position:relative}
+.g-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s}
+.g-thumb:hover img{transform:scale(1.05);opacity:.8}
+.g-thumb:first-child{grid-row:1/3}
+.g-more{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;opacity:0;transition:opacity .3s}
+.g-thumb:hover .g-more{opacity:1}
+.g-more-t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l)}
+
+/* LIGHTBOX */
+#lb{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.96);align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+#lb.open{display:flex}
+.lb-img{max-width:90vw;max-height:88vh;object-fit:contain}
+.lb-close{position:absolute;top:24px;right:24px;width:40px;height:40px;border:1px solid var(--border);background:none;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
+.lb-close:hover{border-color:var(--gold-d);color:var(--gold)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid var(--border);background:rgba(0,0,0,.6);color:var(--t1);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
+.lb-prev{left:24px}.lb-next{right:24px}
+.lb-prev:hover,.lb-next:hover{border-color:var(--gold);color:var(--gold)}
+.lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:var(--t2)}
+
+/* SPECS */
+.specs{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);margin-bottom:56px}
+.spec{background:var(--card);padding:24px 20px}
+.spec-icon{font-size:16px;color:var(--gold-d);margin-bottom:10px}
+.spec-v{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1}
+.spec-l{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-top:5px}
+
+/* DETAIL CONTENT */
+.d-content{max-width:1200px;margin:0 auto;padding:72px 60px;display:grid;grid-template-columns:1fr 360px;gap:72px}
+.d-desc{font-size:14px;color:var(--t2);line-height:2.0;font-weight:300;margin-bottom:44px}
+.d-desc p{margin-bottom:18px}
+.d-features-title{font-family:var(--serif);font-size:26px;font-weight:300;margin-bottom:24px}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:52px}
+.fi{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--t2);font-weight:300}
+.fi-check{width:16px;height:16px;border:1px solid var(--gold-d);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:var(--gold)}
+
+/* VIDEO */
+.vid-box{padding:36px;background:var(--card);border:1px solid var(--border);text-align:center;cursor:pointer;transition:border-color .2s}
+.vid-box:hover{border-color:var(--gold-d)}
+.vid-title{font-family:var(--serif);font-size:19px;font-weight:300;margin-bottom:6px}
+.vid-sub{font-size:11px;color:var(--t3);margin-bottom:20px}
+.vid-play{width:56px;height:56px;border:1px solid var(--gold-d);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--gold);transition:background .2s}
+.vid-box:hover .vid-play{background:rgba(201,169,110,.1)}
+.vid-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+
+/* INQUIRY PANEL */
+.inq{background:var(--card);border:1px solid var(--border);padding:32px 26px;position:sticky;top:86px}
+.inq-title{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:5px}
+.inq-sub{font-size:11px;color:var(--t3);margin-bottom:26px;line-height:1.65}
+.agent-card{display:flex;align-items:center;gap:13px;padding:14px;background:rgba(255,255,255,.02);border:1px solid var(--border);margin-bottom:20px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2a2016,#1a1510);border:1px solid var(--gold-d);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;color:var(--gold);flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.a-name{font-size:12px;font-weight:400;margin-bottom:2px}
+.a-title{font-size:10px;color:var(--gold-d)}
+.fl{margin-bottom:14px}
+.fl label{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:7px}
+.fi-inp{width:100%;background:rgba(255,255,255,.025);border:1px solid var(--border);padding:11px 14px;color:var(--t1);font-family:var(--sans);font-size:12px;font-weight:300;outline:none;transition:border-color .2s}
+.fi-inp:focus{border-color:var(--gold-d)}
+.fi-inp::placeholder{color:var(--t3)}
+textarea.fi-inp{resize:vertical;min-height:80px}
+.divider{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin:16px 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:35%;height:1px;background:var(--border)}
+.divider::before{left:0}.divider::after{right:0}
+.inq-note{margin-top:20px;padding-top:18px;border-top:1px solid var(--border);font-size:10px;color:var(--t3);line-height:1.7;text-align:center}
+
+/* MODAL */
+.mover{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:40px}
+.mover.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);width:100%;max-width:540px;padding:44px;position:relative;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.m-close{position:absolute;top:18px;right:18px;width:30px;height:30px;border:1px solid var(--border);background:none;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.m-close:hover{border-color:var(--gold-d);color:var(--gold)}
+.m-title{font-family:var(--serif);font-size:30px;font-weight:300;margin-bottom:7px}
+.m-sub{font-size:12px;color:var(--t3);margin-bottom:30px;line-height:1.65}
+.cal{border:1px solid var(--border);margin-bottom:24px}
+.cal-hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
+.cal-month{font-family:var(--serif);font-size:15px;font-weight:400}
+.cal-nav{background:none;border:1px solid var(--border);color:var(--t2);width:26px;height:26px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cal-nav:hover{border-color:var(--gold-d);color:var(--gold)}
+.cal-wk{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 10px 2px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:2px 10px 10px;gap:2px}
+.cday{height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;transition:all .15s;color:var(--t2);border-radius:2px}
+.cday:hover:not(.ep):not(.ep2){background:rgba(201,169,110,.1);color:var(--gold)}
+.cday.sel{background:var(--gold);color:var(--black)}
+.cday.td{color:var(--gold-d);font-weight:500}
+.cday.ep,.cday.ep2{color:var(--t3);opacity:.28;cursor:default}
+.tslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.tslot{padding:9px;border:1px solid var(--border);font-size:11px;text-align:center;cursor:pointer;color:var(--t2);transition:all .2s;background:none;font-family:var(--sans)}
+.tslot:hover{border-color:var(--gold-d);color:var(--gold)}
+.tslot.sel{border-color:var(--gold);background:rgba(201,169,110,.09);color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:900;background:var(--card);border:1px solid var(--gold-d);padding:14px 22px;display:flex;align-items:center;gap:11px;transform:translateY(70px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);min-width:270px;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast-icon{color:var(--gold);font-size:14px;flex-shrink:0}
+.toast-txt{font-size:12px;color:var(--t2)}
+.toast-txt b{color:var(--t1);font-weight:400}
+
+/* FOOTER */
+footer{background:var(--off);border-top:1px solid var(--border);padding:72px 60px 36px}
+.f-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.f-logo{font-family:var(--serif);font-size:26px;letter-spacing:.1em;margin-bottom:14px}
+.f-logo b{color:var(--gold);font-weight:400}
+.f-tag{font-size:12px;color:var(--t3);line-height:1.8;max-width:250px;margin-bottom:24px}
+.f-socials{display:flex;gap:10px}
+.f-social{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:11px;font-family:var(--serif);transition:all .2s}
+.f-social:hover{border-color:var(--gold-d);color:var(--gold)}
+.f-heading{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);margin-bottom:18px}
+.f-links{display:flex;flex-direction:column;gap:9px}
+.f-links a{font-size:12px;color:var(--t3);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--t1)}
+.f-bottom{max-width:1400px;margin:0 auto;border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--t3)}
+.f-bottom-links{display:flex;gap:22px}
+.f-bottom-links a{color:var(--t3);text-decoration:none;transition:color .2s}
+.f-bottom-links a:hover{color:var(--t2)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* MOBILE NAV */
+.mnav{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mnav.open{display:flex}
+.mnav a{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--t1);text-decoration:none;cursor:pointer}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:1fr}
+  .d-content{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .specs{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .ham{display:flex}
+  .sec{padding:72px 24px}
+  .srch-wrap{padding:0 24px 52px}
+  .srch{grid-template-columns:1fr}
+  .srch-btn{padding:16px;text-align:center}
+  .pgrid{grid-template-columns:1fr}
+  .h-img{display:none}
+  .h-content{padding:0 24px}
+  .h-stats{gap:22px}
+  .h-title{font-size:clamp(46px,12vw,72px)}
+  .map-wrap{grid-template-columns:1fr;height:auto}
+  .map-side{height:260px}
+  .map-vis{height:300px}
+  .d-hero-info{left:24px;right:24px;flex-direction:column;gap:20px;align-items:flex-start}
+  .d-nav{padding:0 24px}
+  .d-content{padding:44px 24px}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;height:360px}
+  .g-thumb:first-child{grid-row:1/2;grid-column:1/3}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  .feat-list{grid-template-columns:1fr}
+  footer{padding:52px 24px 28px}
+  .f-grid{grid-template-columns:1fr}
+  .f-bottom{flex-direction:column;gap:16px;text-align:center}
+  .mq-item{padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✦</span>
+  <span class="toast-txt" id="toast-txt"><b>Done.</b></span>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mnav" id="mnav">
+  <a onclick="closeMNav();scrollTo('properties-sec')">Properties</a>
+  <a onclick="closeMNav();scrollTo('locations-sec')">Locations</a>
+  <a onclick="closeMNav();openModal()">Private Viewings</a>
+  <a onclick="closeMNav()">About</a>
+  <button class="btn-p" style="margin-top:16px" onclick="closeMNav();openModal()">Schedule Viewing</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" onclick="showMain()">LUMIÈRE<b>.</b></a>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('properties-sec')">Properties</a></li>
+    <li><a onclick="scrollTo('locations-sec')">Locations</a></li>
+    <li><a onclick="openModal()">Private Viewings</a></li>
+    <li><a onclick="scrollTo('about-sec')">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Schedule Viewing</button>
+  <button class="ham" onclick="toggleMNav()" id="ham">
+    <span id="h1"></span><span id="h2"></span><span id="h3"></span>
+  </button>
+</nav>
+
+<!-- ════ MAIN SITE ════ -->
+<div id="main-site">
+
+<!-- HERO -->
+<section id="hero" style="padding:0;max-width:none">
+  <div class="h-bg"></div>
+  <div class="h-grid"></div>
+  <div class="h-img">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=80&auto=format&fit=crop" alt="Luxury Villa" loading="eager"/>
+  </div>
+  <div class="h-content">
+    <div class="h-eyebrow">Curated since 1987</div>
+    <h1 class="h-title">Where <i>Luxury</i><br>Finds Its<br>Address</h1>
+    <p class="h-sub">An exclusive portfolio of the world's most extraordinary residences — from private island estates to Parisian penthouses.</p>
+    <div class="h-btns">
+      <button class="btn-p" onclick="scrollTo('properties-sec')">Explore Properties</button>
+      <button class="btn-g" onclick="openModal()">Private Viewing</button>
+    </div>
+    <div class="h-stats">
+      <div><div class="stat-n" id="s1">0</div><div class="stat-l">Active Listings</div></div>
+      <div><div class="stat-n" id="s2">0</div><div class="stat-l">Countries</div></div>
+      <div><div class="stat-n" id="s3">$0B</div><div class="stat-l">Portfolio Value</div></div>
+    </div>
+  </div>
+  <div class="h-scroll"><div class="scroll-l"></div><div class="scroll-t">Scroll</div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <div class="mq-item"><span class="mq-dot"></span>Saint-Tropez Cliffside Villa</div>
+    <div class="mq-item"><span class="mq-dot"></span>Dubai Palm Penthouse</div>
+    <div class="mq-item"><span class="mq-dot"></span>Malibu Oceanfront Estate</div>
+    <div class="mq-item"><span class="mq-dot"></span>Swiss Alpine Chalet</div>
+    <div class="mq-item"><span class="mq-dot"></span>Santorini Cliff Retreat</div>
+    <div class="mq-item"><span class="mq-dot"></span>Monaco Harbour Penthouse</div>
+    <div class="mq-item"><span class="mq-dot"></span>Bali Private Villa</div>
+    <div class="mq-item"><span class="mq-dot"></span>New York Sky Residence</div>
+    <div class="mq-item"><span class="mq-dot"></span>Côte d'Azur Château</div>
+    <div class="mq-item"><span class="mq-dot"></span>Mykonos Clifftop Villa</div>
+    <div class="mq-item"><span class="mq-dot"></span>Saint-Tropez Cliffside Villa</div>
+    <div class="mq-item"><span class="mq-dot"></span>Dubai Palm Penthouse</div>
+    <div class="mq-item"><span class="mq-dot"></span>Malibu Oceanfront Estate</div>
+    <div class="mq-item"><span class="mq-dot"></span>Swiss Alpine Chalet</div>
+    <div class="mq-item"><span class="mq-dot"></span>Santorini Cliff Retreat</div>
+    <div class="mq-item"><span class="mq-dot"></span>Monaco Harbour Penthouse</div>
+    <div class="mq-item"><span class="mq-dot"></span>Bali Private Villa</div>
+    <div class="mq-item"><span class="mq-dot"></span>New York Sky Residence</div>
+    <div class="mq-item"><span class="mq-dot"></span>Côte d'Azur Château</div>
+    <div class="mq-item"><span class="mq-dot"></span>Mykonos Clifftop Villa</div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="srch-wrap" style="padding-top:72px">
+  <div class="srch">
+    <div class="sf"><span class="sf-l">Location</span><select id="f-loc"><option>All Locations</option><option>Europe</option><option>Americas</option><option>Asia Pacific</option><option>Middle East</option><option>Caribbean</option></select></div>
+    <div class="sf"><span class="sf-l">Property Type</span><select id="f-type"><option value="">All Types</option><option value="Villa">Villa</option><option value="Penthouse">Penthouse</option><option value="Mansion">Mansion</option><option value="Estate">Estate</option><option value="Island">Private Island</option></select></div>
+    <div class="sf"><span class="sf-l">Price Range</span><select id="f-price"><option value="">Any Price</option><option value="5">Under $5M</option><option value="20">$5M – $20M</option><option value="50">$20M – $50M</option><option value="999">$50M+</option></select></div>
+    <div class="sf"><span class="sf-l">Bedrooms</span><select id="f-beds"><option value="0">Any</option><option value="3">3+</option><option value="5">5+</option><option value="7">7+</option><option value="10">10+</option></select></div>
+    <button class="srch-btn" onclick="doSearch()">Search</button>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="sec" style="padding-top:0">
+  <div class="rv">
+    <div class="lbl">Curated Selection</div>
+    <h2 class="stitle">Featured <i>Residences</i></h2>
+    <p class="ssub">Hand-selected properties that define the pinnacle of luxury living across the globe.</p>
+  </div>
+  <div style="margin-top:44px">
+    <div class="feat-grid rv d1">
+      <div class="feat-main" onclick="openDetail(0)">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80&auto=format&fit=crop" alt="Villa Aurore"/>
+        <div class="feat-content">
+          <div class="feat-tag">Exclusive Listing</div>
+          <div class="feat-loc">◈ Saint-Tropez, France</div>
+          <div class="feat-name">Villa Aurore<br><i>Cliffside Estate</i></div>
+          <div style="display:flex;gap:20px;font-size:11px;color:var(--t2);margin-bottom:16px"><span>7 Bed</span><span>·</span><span>12,400 sq ft</span><span>·</span><span>Infinity Pool</span></div>
+          <div class="feat-price"><span>€</span>28.5M</div>
+        </div>
+      </div>
+      <div class="feat-sidebar">
+        <div class="feat-sm" onclick="openDetail(1)">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80&auto=format&fit=crop" alt="Jungle Sanctuary"/>
+          <div class="feat-sm-content">
+            <div class="feat-sm-loc">◈ Bali, Indonesia</div>
+            <div class="feat-sm-name">Jungle <i>Sanctuary</i></div>
+            <div class="feat-sm-price"><span>$</span>4.2M</div>
+          </div>
+        </div>
+        <div class="feat-sm" onclick="openDetail(2)">
+          <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80&auto=format&fit=crop" alt="Monaco Penthouse"/>
+          <div class="feat-sm-content">
+            <div class="feat-sm-loc">◈ Monaco</div>
+            <div class="feat-sm-name">Harbour <i>Penthouse</i></div>
+            <div class="feat-sm-price"><span>€</span>18.9M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY LISTINGS -->
+<section class="sec" id="properties-sec" style="padding-top:0">
+  <div class="rv">
+    <div class="lbl">All Properties</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px">
+      <div>
+        <h2 class="stitle" style="margin-bottom:6px">Global <i>Portfolio</i></h2>
+        <div style="font-size:11px;color:var(--t3)">Showing <span id="pcount">12</span> of <span id="ptotal">12</span> properties</div>
+      </div>
+    </div>
+  </div>
+  <div class="ftabs">
+    <button class="ftab on" onclick="setTab(this,'')">All</button>
+    <button class="ftab" onclick="setTab(this,'Villa')">Villas</button>
+    <button class="ftab" onclick="setTab(this,'Penthouse')">Penthouses</button>
+    <button class="ftab" onclick="setTab(this,'Mansion')">Mansions</button>
+    <button class="ftab" onclick="setTab(this,'Estate')">Estates</button>
+    <button class="ftab" onclick="setTab(this,'Island')">Private Islands</button>
+  </div>
+  <div class="chips">
+    <button class="chip" onclick="tChip(this)">Infinity Pool</button>
+    <button class="chip" onclick="tChip(this)">Helipad</button>
+    <button class="chip" onclick="tChip(this)">Private Beach</button>
+    <button class="chip" onclick="tChip(this)">Wine Cellar</button>
+    <button class="chip" onclick="tChip(this)">Home Cinema</button>
+    <button class="chip" onclick="tChip(this)">Spa & Wellness</button>
+    <button class="chip" onclick="tChip(this)">Tennis Court</button>
+    <button class="chip" onclick="tChip(this)">Staff Quarters</button>
+    <button class="chip" onclick="tChip(this)">Yacht Dock</button>
+    <button class="chip" onclick="tChip(this)">Smart Home</button>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <div style="text-align:center;margin-top:44px">
+    <button class="btn-g" onclick="loadMore()">Load More Properties</button>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<div style="background:var(--off);padding:80px 0 0" id="locations-sec">
+  <div class="sec" style="padding-top:0;padding-bottom:40px">
+    <div class="rv lbl">Global Reach</div>
+    <h2 class="stitle rv d1">Discover by <i>Location</i></h2>
+  </div>
+  <div class="map-wrap">
+    <div class="map-side">
+      <div class="map-title">Markets</div>
+      <div class="map-sub">48 countries · 6 continents</div>
+      <div id="locList">
+        <div class="mloc on" onclick="selLoc(this)"><span class="mloc-n">Europe</span><span class="mloc-c">96 listings</span></div>
+        <div class="mloc" onclick="selLoc(this)"><span class="mloc-n">Americas</span><span class="mloc-c">68 listings</span></div>
+        <div class="mloc" onclick="selLoc(this)"><span class="mloc-n">Middle East</span><span class="mloc-c">44 listings</span></div>
+        <div class="mloc" onclick="selLoc(this)"><span class="mloc-n">Asia Pacific</span><span class="mloc-c">38 listings</span></div>
+        <div class="mloc" onclick="selLoc(this)"><span class="mloc-n">Caribbean</span><span class="mloc-c">24 listings</span></div>
+        <div class="mloc" onclick="selLoc(this)"><span class="mloc-n">Africa</span><span class="mloc-c">14 listings</span></div>
+      </div>
+    </div>
+    <div class="map-vis">
+      <img src="https://images.unsplash.com/photo-1446034295857-c39f8844fad4?w=1600&q=60&auto=format&fit=crop" alt="World Map"/>
+      <div class="map-vis-overlay"></div>
+      <div class="map-pin" style="left:48%;top:22%" onclick="toast('Paris · 14 Exclusive Listings')"><div class="pin-dot" style="animation-delay:0s"></div><div class="pin-lbl">Paris</div></div>
+      <div class="map-pin" style="left:51%;top:26%" onclick="toast('Monaco · 8 Exclusive Listings')"><div class="pin-dot" style="animation-delay:.4s"></div><div class="pin-lbl">Monaco</div></div>
+      <div class="map-pin" style="left:46%;top:28%" onclick="toast('Saint-Tropez · 12 Listings')"><div class="pin-dot" style="animation-delay:.8s"></div><div class="pin-lbl">St-Tropez</div></div>
+      <div class="map-pin" style="left:59%;top:30%" onclick="toast('Santorini · 9 Listings')"><div class="pin-dot" style="animation-delay:1.2s"></div><div class="pin-lbl">Santorini</div></div>
+      <div class="map-pin" style="left:65%;top:34%" onclick="toast('Dubai · 18 Listings')"><div class="pin-dot" style="animation-delay:.2s"></div><div class="pin-lbl">Dubai</div></div>
+      <div class="map-pin" style="left:19%;top:34%" onclick="toast('Malibu · 11 Listings')"><div class="pin-dot" style="animation-delay:.6s"></div><div class="pin-lbl">Malibu</div></div>
+      <div class="map-pin" style="left:25%;top:29%" onclick="toast('New York · 16 Listings')"><div class="pin-dot" style="animation-delay:1s"></div><div class="pin-lbl">New York</div></div>
+      <div class="map-pin" style="left:78%;top:45%" onclick="toast('Bali · 7 Listings')"><div class="pin-dot" style="animation-delay:1.4s"></div><div class="pin-lbl">Bali</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about-sec">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center" class="rv">
+    <div>
+      <div class="lbl">Our Story</div>
+      <h2 class="stitle">Three Decades of <i>Excellence</i></h2>
+      <p style="font-size:13px;color:var(--t2);line-height:1.9;font-weight:300;margin-bottom:20px">Since 1987, LUMIÈRE has been the trusted intermediary for the world's most discerning buyers and sellers of ultra-prime real estate. Our portfolio spans 48 countries and represents over $2.1 billion in exclusive residential assets.</p>
+      <p style="font-size:13px;color:var(--t2);line-height:1.9;font-weight:300;margin-bottom:36px">Every listing is personally vetted by our principals. We do not list — we curate.</p>
+      <button class="btn-g" onclick="toast('Connecting you with our team...')">Meet Our Advisors</button>
+    </div>
+    <div style="position:relative;height:460px;overflow:hidden">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;opacity:.7" alt="Luxury Interior"/>
+      <div style="position:absolute;bottom:24px;left:24px;background:rgba(0,0,0,.82);border:1px solid var(--border);padding:18px 22px;backdrop-filter:blur(8px)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:300">$2.1B+</div>
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-top:4px">Portfolio Value</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="f-logo">LUMIÈRE<b>.</b></div>
+      <p class="f-tag">The world's most exclusive residential portfolio. Curated with discretion since 1987.</p>
+      <div class="f-socials">
+        <div class="f-social">in</div>
+        <div class="f-social">ig</div>
+        <div class="f-social">tw</div>
+      </div>
+    </div>
+    <div><div class="f-heading">Properties</div><div class="f-links"><a>Villas</a><a>Penthouses</a><a>Mansions</a><a>Private Islands</a><a>New Listings</a></div></div>
+    <div><div class="f-heading">Services</div><div class="f-links"><a>Private Viewings</a><a>Buyer Advisory</a><a>Property Management</a><a>Investment Consulting</a><a>Relocation</a></div></div>
+    <div><div class="f-heading">Company</div><div class="f-links"><a>About LUMIÈRE</a><a>Our Agents</a><a>Press</a><a>Careers</a><a>Contact</a></div></div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 LUMIÈRE Estates. All rights reserved.</span>
+    <div class="f-bottom-links"><a>Privacy Policy</a><a>Terms of Service</a><a>Cookie Settings</a></div>
+  </div>
+</footer>
+
+</div><!-- /main-site -->
+
+<!-- ════ DETAIL PAGE ════ -->
+<div id="dpage">
+  <div class="d-nav">
+    <button class="d-back" onclick="closeDetail()">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><line x1="13" y1="7.5" x2="2" y2="7.5" stroke="currentColor"/><polyline points="5.5,4 2,7.5 5.5,11" stroke="currentColor" fill="none"/></svg>
+      All Properties
+    </button>
+    <div style="display:flex;gap:10px">
+      <button class="btn-g" style="padding:8px 18px;font-size:9px" onclick="toast('✦  Saved to your wishlist.')">Save</button>
+      <button class="btn-g" style="padding:8px 18px;font-size:9px" onclick="toast('Share link copied.')">Share</button>
+    </div>
+  </div>
+
+  <div class="d-hero">
+    <img id="d-hero-img" src="" alt="Property"/>
+    <div class="d-hero-ov"></div>
+    <div class="d-hero-info">
+      <div>
+        <div class="d-loc" id="d-loc"></div>
+        <h1 class="d-name" id="d-name"></h1>
+      </div>
+      <div class="d-price-block">
+        <div class="d-price-lbl">Asking Price</div>
+        <div class="d-price" id="d-price"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="d-gallery"></div>
+
+  <div class="d-content">
+    <div>
+      <!-- SPECS -->
+      <div class="specs">
+        <div class="spec"><div class="spec-icon">⬚</div><div class="spec-v" id="d-sqft"></div><div class="spec-l">Square Feet</div></div>
+        <div class="spec"><div class="spec-icon">🛏</div><div class="spec-v" id="d-bed"></div><div class="spec-l">Bedrooms</div></div>
+        <div class="spec"><div class="spec-icon">🚿</div><div class="spec-v" id="d-bath"></div><div class="spec-l">Bathrooms</div></div>
+        <div class="spec"><div class="spec-icon">🚗</div><div class="spec-v" id="d-garage"></div><div class="spec-l">Garage</div></div>
+        <div class="spec"><div class="spec-icon">🌿</div><div class="spec-v" id="d-lot"></div><div class="spec-l">Lot Size</div></div>
+        <div class="spec"><div class="spec-icon">🏗</div><div class="spec-v" id="d-yr"></div><div class="spec-l">Year Built</div></div>
+      </div>
+
+      <div class="lbl" style="margin-bottom:14px">About This Property</div>
+      <div class="d-desc" id="d-desc"></div>
+
+      <div class="d-features-title">Property <i style="font-style:italic;color:var(--gold)">Features</i></div>
+      <div class="feat-list" id="d-feats"></div>
+
+      <!-- VIDEO -->
+      <div class="vid-box" onclick="toast('Launching 4K video walkthrough...')">
+        <div class="vid-title">4K Video Walkthrough</div>
+        <div class="vid-sub">Full narrated tour · Drone footage included</div>
+        <div class="vid-play"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg></div>
+        <div class="vid-lbl">Play Video</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <div class="inq">
+        <div class="inq-title">Request <i style="font-style:italic">Information</i></div>
+        <div class="inq-sub">Our luxury specialists respond within 2 hours during business hours.</div>
+        <div class="agent-card">
+          <div class="av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80&auto=format&fit=crop&face" alt="Agent"/></div>
+          <div><div class="a-name">Sophia Petrescu</div><div class="a-title">Senior Luxury Advisor</div></div>
+        </div>
+        <div class="fl"><label>Full Name</label><input type="text" class="fi-inp" placeholder="Your full name" id="inq-name"/></div>
+        <div class="fl"><label>Email Address</label><input type="email" class="fi-inp" placeholder="your@email.com" id="inq-email"/></div>
+        <div class="fl"><label>Phone Number</label><input type="tel" class="fi-inp" placeholder="+1 (000) 000-0000" id="inq-phone"/></div>
+        <div class="fl"><label>Message</label><textarea class="fi-inp" placeholder="I am interested in scheduling a private viewing..." id="inq-msg"></textarea></div>
+        <button class="btn-p" style="width:100%;margin-bottom:10px" onclick="submitInq()">Send Inquiry</button>
+        <div class="divider">or</div>
+        <button class="btn-g" style="width:100%" onclick="openModal()">Schedule Private Viewing</button>
+        <div class="inq-note">All inquiries are handled with<br>absolute discretion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img class="lb-img" id="lb-img" src="" alt=""/>
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<!-- VIEWING MODAL -->
+<div class="mover" id="mover" onclick="moverBg(event)">
+  <div class="modal">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div class="m-title">Schedule a<br><i style="font-style:italic;color:var(--gold)">Private Viewing</i></div>
+    <div class="m-sub">Select your preferred date and time. Our advisor will confirm within one hour.</div>
+    <div class="cal">
+      <div class="cal-hdr">
+        <button class="cal-nav" onclick="chMo(-1)">‹</button>
+        <div class="cal-month" id="cal-title"></div>
+        <button class="cal-nav" onclick="chMo(1)">›</button>
+      </div>
+      <div class="cal-wk"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:11px">Select Time</div>
+    <div class="tslots">
+      <button class="tslot" onclick="selT(this)">9:00 AM</button>
+      <button class="tslot" onclick="selT(this)">11:00 AM</button>
+      <button class="tslot" onclick="selT(this)">1:00 PM</button>
+      <button class="tslot" onclick="selT(this)">3:00 PM</button>
+      <button class="tslot" onclick="selT(this)">5:00 PM</button>
+      <button class="tslot" onclick="selT(this)">By Arrangement</button>
+    </div>
+    <button class="btn-p" style="width:100%" onclick="confirmView()">Confirm Viewing Request</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────
+const props = [
+  {
+    id:0, type:'Villa', name:'Villa Aurore', sub:'Cliffside Estate',
+    loc:'Saint-Tropez, France', price:'€28.5M', pNum:28.5, cur:'€',
+    bed:7, bath:9, sqft:'12,400', garage:4, lot:'2.4 ac', yr:2018,
+    badge:'exc',
+    img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Perched dramatically above the azure Mediterranean, Villa Aurore represents the zenith of Côte d\'Azur living. Designed by celebrated architect Jean-Michel Rochet, this cliffside masterpiece harmonizes raw Provençal stone with floor-to-ceiling glass.</p><p>The estate unfolds across three levels, each commanding unobstructed panoramas of the Gulf of Saint-Tropez. A 50-metre infinity pool appears to dissolve into the horizon, complemented by a full spa, 1,200-bottle wine cave, and private helipad.</p>',
+    feats:['50m Infinity Pool','Private Helipad','Full Spa & Wellness','1,200-Bottle Wine Cave','Home Cinema (24-seat)','Professional Kitchen','Smart Home Automation','Underground Garage (4 cars)','Staff Quarters','Private Beach Access','Clay Tennis Court','360° Mediterranean Views']
+  },
+  {
+    id:1, type:'Villa', name:'Jungle Sanctuary', sub:'Private Villa',
+    loc:'Bali, Indonesia', price:'$4.2M', pNum:4.2, cur:'$',
+    bed:5, bath:6, sqft:'6,800', garage:2, lot:'1.2 ac', yr:2019,
+    badge:'new',
+    img:'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1601918774946-25832a4be0d6?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1573052905904-34ad8c27f0cc?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Nestled within Bali\'s ancient rice terraces, this extraordinary jungle retreat offers a seamless fusion of traditional Balinese craftsmanship and contemporary luxury. Hand-carved teak pavilions open entirely to the surrounding forest canopy.</p><p>An outdoor cinema, private yoga platform, and three-tier cascading pool complete this one-of-a-kind sanctuary.</p>',
+    feats:['3-Tier Cascading Pool','Outdoor Cinema','Private Yoga Platform','Traditional Teak Pavilions','Organic Cooking Garden','Full Spa Pavilion','In-villa Chef Service','Balinese Butler','Air Conditioning','High-Speed Fibre','Generator Backup','Jungle Canopy Views']
+  },
+  {
+    id:2, type:'Penthouse', name:'Harbour Penthouse', sub:'Sky Residence',
+    loc:'Monaco', price:'€18.9M', pNum:18.9, cur:'€',
+    bed:4, bath:5, sqft:'5,200', garage:3, lot:'N/A', yr:2021,
+    badge:'exc',
+    img:'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1615529328331-f8917597711f?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb3?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Rising above the Port Hercules on Monaco\'s most prestigious residential tower, this full-floor penthouse commands panoramic views across the principality, the Mediterranean, and the Italian Riviera beyond.</p><p>The duplex layout features a 360° wraparound terrace, private plunge pool, and direct lift access from a dedicated underground parking level.</p>',
+    feats:['360° Wraparound Terrace','Private Plunge Pool','Direct Lift Access','Full-Floor Privacy','Concierge Service','3 Underground Parking','Harbour & Riviera Views','Home Automation (Crestron)','Wine Room','Projector Cinema Room','Guest Suite','24/7 Security']
+  },
+  {
+    id:3, type:'Mansion', name:'Château Lumière', sub:'Historic Château',
+    loc:'Bordeaux, France', price:'€12.4M', pNum:12.4, cur:'€',
+    bed:12, bath:14, sqft:'22,000', garage:6, lot:'18 ac', yr:1847,
+    badge:'',
+    img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>A magnificent 19th-century château set among 18 hectares of vineyards and landscaped gardens in the heart of the Bordeaux appellation. Painstakingly restored to its original grandeur while incorporating every modern convenience.</p><p>The estate includes a fully operational 8-hectare Bordeaux AOC vineyard, producing 45,000 bottles annually of critically acclaimed wine.</p>',
+    feats:['8ha AOC Vineyard','Grand Ballroom (280 guests)','Cellar (8,000 bottles)','Orangerie & Walled Garden','Equestrian Facilities','Guest Cottages (×3)','Pool & Pool House','Period Frescoes (restored)','Chapel','Staff Apartment Block','Helipad','Classified Heritage Status']
+  },
+  {
+    id:4, type:'Estate', name:'Malibu Horizon', sub:'Oceanfront Estate',
+    loc:'Malibu, California', price:'$34.8M', pNum:34.8, cur:'$',
+    bed:8, bath:10, sqft:'15,600', garage:6, lot:'3.2 ac', yr:2020,
+    badge:'new',
+    img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>One of the last remaining beachfront mega-estates on the Malibu Colony, Horizon commands 160 feet of private beach frontage and sweeping Pacific vistas from Point Dume to the Santa Monica Mountains.</p><p>Designed by a Pritzker laureate, the home is a masterclass in California living — glass walls dissolve indoor-outdoor boundaries across three spectacular levels.</p>',
+    feats:['160ft Private Beach','Infinity Edge Pool','Rooftop Entertainment Deck','Guest House (4-bed)','Recording Studio','Home Theatre (16-seat)','Gym & Yoga Studio','Direct Beach Access','6-Car Garage','Smart Home (Savant)','Chef\'s Kitchen','Boat Launch Access']
+  },
+  {
+    id:5, type:'Villa', name:'Santorini Whitecap', sub:'Caldera Villa',
+    loc:'Santorini, Greece', price:'€7.6M', pNum:7.6, cur:'€',
+    bed:6, bath:7, sqft:'8,400', garage:2, lot:'0.8 ac', yr:2017,
+    badge:'',
+    img:'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1602632816350-4b61d4ce18a5?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Cascading down the caldera cliffs of Oia, this iconic villa captures the essence of Cycladic luxury — whitewashed volumes, cobalt domes, and horizon infinity pools that merge with the Aegean below.</p><p>Six individually designed suites, each with private terrace and caldera view, make this the definitive Santorini estate.</p>',
+    feats:['Caldera Infinity Pool','6 Suite Bedrooms','Private Terrace per Room','Direct Caldera Views','Cave-Style Wine Cellar','Outdoor Dining Terrace','Sunset Observatory Deck','24hr Concierge','Pool Butler','Chef Available','Helicopter Transfer','Yacht Charter Arranged']
+  },
+  {
+    id:6, type:'Penthouse', name:'Sky One Dubai', sub:'Ultra Penthouse',
+    loc:'Dubai, UAE', price:'$22.0M', pNum:22.0, cur:'$',
+    bed:5, bath:7, sqft:'9,800', garage:3, lot:'N/A', yr:2022,
+    badge:'exc',
+    img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Occupying the entire crown of one of Dubai Marina\'s most distinctive skyscrapers, Sky One offers an unprecedented living experience 68 floors above the Gulf. Private rooftop terrace with heated pool, outdoor kitchen, and 360° panoramas.</p><p>Interiors by a Parisian atelier feature Italian marble throughout, Poggenpohl kitchen, and a custom glass wine vault.</p>',
+    feats:['Private Rooftop Pool','360° Panoramic Views','Private Lift Lobby','Burj Khalifa Views','Italian Marble Throughout','Poggenpohl Kitchen','Glass Wine Vault','Home Automation (KNX)','3 Valet Parking','Concierge & Butler','Infinity Lap Pool (shared)','Dubai Marina Views']
+  },
+  {
+    id:7, type:'Villa', name:'Alpine Retreat', sub:'Mountain Chalet',
+    loc:'Verbier, Switzerland', price:'CHF 18.5M', pNum:18.5, cur:'CHF',
+    bed:8, bath:9, sqft:'11,200', garage:4, lot:'1.6 ac', yr:2015,
+    badge:'',
+    img:'https://images.unsplash.com/photo-1502784444187-359ac186c5bb?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1502784444187-359ac186c5bb?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1549877452-9c387954fbc2?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>An extraordinary Alpine chalet perched above Verbier with direct ski-in/ski-out access to the 4 Vallées — one of the world\'s great ski domains. Masterfully constructed from antique pine and local stone, yet fully contemporary within.</p><p>The indoor pool, hammam, and cinema transform this into a year-round mountain residence of rare quality.</p>',
+    feats:['Ski-In/Ski-Out Access','Indoor Swimming Pool','Hammam & Sauna','Cinema Room','Open Fireplace (×5)','Panoramic Mont Blanc Views','Wine Cellar','Heated Outdoor Terrace','Underground Garage','Ski Room & Boot Warmers','Staff Flat','Helipad Access (800m)']
+  },
+  {
+    id:8, type:'Island', name:'Blue Horizon Isle', sub:'Private Island',
+    loc:'Maldives', price:'$65.0M', pNum:65.0, cur:'$',
+    bed:12, bath:14, sqft:'28,000', garage:0, lot:'22 ac', yr:2019,
+    badge:'exc',
+    img:'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1540202404-a2f29437228f?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>An entire private island of 22 acres set in the UNESCO South Ari Atoll, Blue Horizon Isle is among the most exclusive real estate offerings anywhere on Earth. 12 over-water and beach villas, each designed by a different international architect.</p><p>The island operates as a fully self-sufficient estate with desalination, solar, and a staff of 48 permanent residents.</p>',
+    feats:['22-Acre Private Island','12 Villa Residences','Over-Water Villas','Private Seaplane','Coral Reef Diving','Solar Powered (100%)','Desalination Plant','Staff of 48','Landing Strip','Submarine Experience','Whale Shark Encounters','UNESCO Protected Lagoon']
+  },
+  {
+    id:9, type:'Mansion', name:'Upper East Townhouse', sub:'Historic Mansion',
+    loc:'New York City, USA', price:'$42.5M', pNum:42.5, cur:'$',
+    bed:9, bath:11, sqft:'18,400', garage:2, lot:'0.15 ac', yr:1892,
+    badge:'new',
+    img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1549398422-f7b59c3dd3b1?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>A magnificent 1892 Beaux-Arts townhouse on the most coveted block of the Upper East Side, steps from Central Park and the Metropolitan Museum. Five levels of irreplaceable proportions, original ornate detailing, and 20-foot ceilings throughout.</p><p>Comprehensively renovated over three years by a team of period-restoration specialists while preserving its landmark interiors.</p>',
+    feats:['20ft Ceiling Heights','Original Beaux-Arts Detail','Landmark Interior Status','Fifth Avenue Half-Block','Private Rooftop Garden','Wine Cellar (3,000 btl)','Elevator (all floors)','Staff Suite','2-Car Garage','Smart Home System','Central Park Views','Met Museum Access (2 min)']
+  },
+  {
+    id:10, type:'Villa', name:'Ibiza Sunset Cliff', sub:'Modernist Villa',
+    loc:'Ibiza, Spain', price:'€9.2M', pNum:9.2, cur:'€',
+    bed:6, bath:7, sqft:'7,800', garage:3, lot:'0.9 ac', yr:2020,
+    badge:'',
+    img:'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>A pure expression of Mediterranean modernism set on Ibiza\'s famed cliff-tops above Cala d\'Hort, with direct views to Es Vedrà — the mystical rocky islet that defines the island\'s western horizon.</p><p>Three pavilions of polished concrete and glass cascade down the cliff edge, connected by cantilevered walkways and an extraordinary 25-metre cliff-edge pool.</p>',
+    feats:['25m Cliff-Edge Pool','Es Vedrà Views','Three Separate Pavilions','Cantilevered Walkways','Polished Concrete & Glass','Outdoor Kitchen (×3)','DJ Booth & Sound System','Chill-Out Terraces','Private Parking (3 cars)','Fruit & Herb Gardens','Beach Access Path','Domotics System']
+  },
+  {
+    id:11, type:'Penthouse', name:'Jumeirah Glass House', sub:'Waterfront Penthouse',
+    loc:'Dubai, UAE', price:'$16.8M', pNum:16.8, cur:'$',
+    bed:4, bath:5, sqft:'6,400', garage:2, lot:'N/A', yr:2023,
+    badge:'',
+    img:'https://images.unsplash.com/photo-1486591038579-e4cf9e7de29a?w=800&q=80&auto=format&fit=crop',
+    imgs:[
+      'https://images.unsplash.com/photo-1486591038579-e4cf9e7de29a?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600047509783-87a2a760a1a8?w=1200&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1200&q=80&auto=format&fit=crop',
+    ],
+    desc:'<p>Newly completed in 2023, the Jumeirah Glass House Penthouse represents the pinnacle of Dubai\'s waterfront living — a full-floor residence with continuous glazing offering uninterrupted vistas across the Arabian Gulf to the Dubai skyline.</p><p>The double-height living space, private lap pool, and bespoke Italian interiors define a new standard in the emirate.</p>',
+    feats:['Full-Floor Residence','Arabian Gulf Views','Private Lap Pool','Double-Height Living','Bespoke Italian Interiors','Crestron Automation','Private Lift','2 Valet Parking','24hr Concierge','Residents Spa & Gym','Infinity Pool (shared)','Beach Club Access']
+  },
+];
+
+let activeFilter='', lbImgs=[], lbIdx=0, calY, calM, selDay=null, selTxt=null;
+
+// ── CURSOR ──────────────────────
+const cur=document.getElementById('cur'), cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function anim(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=Math.round(rx)+'px';cur2.style.top=Math.round(ry)+'px';requestAnimationFrame(anim)})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.pcard,.feat-main,.feat-sm,.g-thumb,.mloc,.chip,.ftab,.map-pin'))document.body.classList.add('hovering');else document.body.classList.remove('hovering')});
+
+// ── NAV ──────────────────────
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>50));
+
+// ── SCROLL REVEAL ──────────────────────
+const rObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>rObs.observe(e));
+
+// ── COUNTER ──────────────────────
+function count(el,end,pref='',suf='',dur=1800){
+  let s=null;
+  const step=ts=>{
+    if(!s)s=ts;
+    const p=Math.min((ts-s)/dur,1);
+    const v=Math.floor(p*end);
+    el.textContent=pref+(Number.isInteger(end)?v:v)+suf;
+    if(p<1)requestAnimationFrame(step); else el.textContent=pref+end+suf;
+  };
+  requestAnimationFrame(step);
+}
+setTimeout(()=>{
+  count(document.getElementById('s1'),284);
+  count(document.getElementById('s2'),48);
+  setTimeout(()=>count(document.getElementById('s3'),2.1,'$','B',1400),200);
+},1200);
+
+// ── MOBILE NAV ──────────────────────
+function toggleMNav(){
+  document.getElementById('mnav').classList.toggle('open');
+  const h=document.getElementById('ham');
+  h.classList.toggle('open');
+}
+function closeMNav(){document.getElementById('mnav').classList.remove('open')}
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+// ── RENDER GRID ──────────────────────
+function renderGrid(filter=''){
+  const grid=document.getElementById('pgrid');
+  const filt=props.filter(p=>!filter||p.type===filter);
+  document.getElementById('pcount').textContent=filt.length;
+  document.getElementById('ptotal').textContent=filt.length;
+  grid.innerHTML=filt.map((p,i)=>`
+    <div class="pcard rv d${(i%3)+1}" onclick="openDetail(${p.id})">
+      <div class="pimg">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        ${p.badge?`<div class="pbadge ${p.badge==='exc'?'b-exc':p.badge==='new'?'b-new':'b-sold'}">${p.badge==='exc'?'Exclusive':p.badge==='new'?'New':'Sold'}</div>`:''}
+        <div class="pimg-reveal"><button class="reveal-btn">View Property</button></div>
+      </div>
+      <div class="pinfo">
+        <div class="ploc">◈ ${p.loc}</div>
+        <div class="pname">${p.name}<br><i>${p.sub}</i></div>
+        <div class="pmeta">
+          <span class="pmeta-i">${p.bed} bed</span>
+          <span class="pmeta-d"></span>
+          <span class="pmeta-i">${p.bath} bath</span>
+          <span class="pmeta-d"></span>
+          <span class="pmeta-i">${p.sqft} sq ft</span>
+        </div>
+        <div class="pfooter">
+          <div class="pprice"><s>${p.cur}</s>${p.price.replace(p.cur,'')}</div>
+          <div class="parr"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><line x1="1" y1="10" x2="10" y2="1" stroke="currentColor"/><polyline points="3.5,1 10,1 10,7.5" stroke="currentColor" fill="none"/></svg></div>
+        </div>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.rv').forEach(e=>rObs.observe(e));
+}
+renderGrid();
+
+function setTab(btn,f){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  activeFilter=f;
+  renderGrid(f);
+}
+function tChip(c){c.classList.toggle('on')}
+function doSearch(){
+  const t=document.getElementById('f-type').value;
+  setTab(document.querySelector('.ftab'),t);
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  if(t){renderGrid(t)}else renderGrid('');
+  toast('✦  Showing filtered results.');
+  document.getElementById('properties-sec').scrollIntoView({behavior:'smooth'});
+}
+function loadMore(){toast('✦  Loading additional listings...')}
+
+// ── DETAIL ──────────────────────
+function openDetail(id){
+  const p=props.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('d-hero-img').src=p.imgs[0];
+  document.getElementById('d-loc').textContent='◈ '+p.loc;
+  document.getElementById('d-name').innerHTML=p.name+'<br><i style="font-style:italic;color:var(--gold)">'+p.sub+'</i>';
+  document.getElementById('d-price').innerHTML='<span class="d-price-cur">'+p.cur+'</span>'+p.price.replace(p.cur,'');
+  document.getElementById('d-sqft').textContent=p.sqft;
+  document.getElementById('d-bed').textContent=p.bed;
+  document.getElementById('d-bath').textContent=p.bath;
+  document.getElementById('d-garage').textContent=p.garage||'N/A';
+  document.getElementById('d-lot').textContent=p.lot;
+  document.getElementById('d-yr').textContent=p.yr;
+  document.getElementById('d-desc').innerHTML=p.desc;
+  document.getElementById('d-feats').innerHTML=p.feats.map(f=>`<div class="fi"><div class="fi-check">✓</div>${f}</div>`).join('');
+
+  // Gallery
+  lbImgs=p.imgs; lbIdx=0;
+  const g=document.getElementById('d-gallery');
+  g.innerHTML=p.imgs.slice(0,5).map((im,i)=>`
+    <div class="g-thumb" onclick="openLb(${i})" style="${i===0?'grid-row:1/3':''}"">
+      <img src="${im}" alt="Photo ${i+1}" loading="lazy"/>
+      <div class="g-more">${i===4&&p.imgs.length>5?`<span class="g-more-t">+${p.imgs.length-4} More</span>`:'<span class="g-more-t">View</span>'}</div>
+    </div>`).join('');
+
+  const dp=document.getElementById('dpage');
+  dp.classList.add('open'); dp.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  document.getElementById('dpage').classList.remove('open');
+  document.body.style.overflow='';
+}
+function showMain(){closeDetail();closeModal()}
+
+// ── LIGHTBOX ──────────────────────
+function openLb(i){
+  lbIdx=i;
+  document.getElementById('lb-img').src=lbImgs[i];
+  document.getElementById('lb-count').textContent=(i+1)+' / '+lbImgs.length;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb(){document.getElementById('lb').classList.remove('open')}
+function lbNav(d){
+  lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;
+  document.getElementById('lb-img').src=lbImgs[lbIdx];
+  document.getElementById('lb-count').textContent=(lbIdx+1)+' / '+lbImgs.length;
+}
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb()});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('open')){
+    if(e.key==='ArrowLeft')lbNav(-1);
+    if(e.key==='ArrowRight')lbNav(1);
+    if(e.key==='Escape')closeLb();
+  }
+  if(e.key==='Escape'){closeModal();closeDetail()}
+});
+
+// ── MAP ──────────────────────
+function selLoc(el){document.querySelectorAll('.mloc').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+
+// ── INQUIRY ──────────────────────
+function submitInq(){
+  const n=document.getElementById('inq-name').value.trim();
+  const em=document.getElementById('inq-email').value.trim();
+  if(!n||!em){toast('⚠  Please fill in your name and email.');return}
+  document.getElementById('inq-name').value='';
+  document.getElementById('inq-email').value='';
+  document.getElementById('inq-phone').value='';
+  document.getElementById('inq-msg').value='';
+  toast('✦  Inquiry sent. Our agent will contact you within 24 hours.');
+}
+
+// ── MODAL ──────────────────────
+function openModal(){
+  document.getElementById('mover').classList.add('open');
+  document.body.style.overflow='hidden';
+  const n=new Date(); calY=n.getFullYear(); calM=n.getMonth();
+  selDay=null; selTxt=null;
+  document.querySelectorAll('.tslot').forEach(x=>x.classList.remove('sel'));
+  renderCal();
+}
+function closeModal(){document.getElementById('mover').classList.remove('open');document.body.style.overflow=''}
+function moverBg(e){if(e.target===document.getElementById('mover'))closeModal()}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal(){
+  document.getElementById('cal-title').textContent=MONTHS[calM]+' '+calY;
+  const g=document.getElementById('cal-grid');
+  const fd=new Date(calY,calM,1).getDay();
+  const dm=new Date(calY,calM+1,0).getDate();
+  const td=new Date(); td.setHours(0,0,0,0);
+  let h='';
+  for(let i=0;i<fd;i++)h+='<div class="cday ep2"></div>';
+  for(let d=1;d<=dm;d++){
+    const dc=new Date(calY,calM,d);
+    const past=dc<td,isT=dc.getTime()===td.getTime(),isSel=d===selDay;
+    h+=`<div class="cday${past?' ep':''}${isT?' td':''}${isSel?' sel':''}" onclick="selDay2(this,${d})">${d}</div>`;
+  }
+  g.innerHTML=h;
+}
+function chMo(d){calM+=d;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}selDay=null;renderCal()}
+function selDay2(el,d){
+  if(el.classList.contains('ep'))return;
+  document.querySelectorAll('.cday').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel'); selDay=d;
+}
+function selT(btn){document.querySelectorAll('.tslot').forEach(x=>x.classList.remove('sel'));btn.classList.add('sel');selTxt=btn.textContent}
+function confirmView(){
+  if(!selDay){toast('⚠  Please select a date.');return}
+  closeModal();
+  toast('✦  Viewing confirmed for '+MONTHS[calM]+' '+selDay+', '+calY+(selTxt?' at '+selTxt:'')+'. Check your email.');
+}
+
+// ── TOAST ──────────────────────
+let toastTimer;
+function toast(msg){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  document.getElementById('toast-txt').textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),4200);
+}
+</script>
+</body>
+</html>
